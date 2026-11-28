@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>North Dairy</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Mukta:wght@400;500;700&display=swap">
+<style>
+/* Layout: sign-board colours (Himalayan blue, sindoor red, marigold, pasture green) on milk-white; sticky bar, full-width colour bands, card grid shop, slide-in cart */
+:root{
+  --milk:#fbfdff; --paper:#ffffff; --ink:#0f2147; --muted:#4d5d80; --line:#dbe4f3;
+  --blue:#1739a8; --blue-soft:#e7eeff; --red:#e3262f; --gold:#ffb21e; --gold-soft:#fff3d6;
+  --green:#1f9d55; --green-soft:#e2f6ea; --pink:#ff5b8a;
+  --shadow:0 10px 30px rgba(23,57,168,.12);
+  --display:"Baloo 2","Mukta",system-ui,sans-serif;
+  --body:"Mukta",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --milk:#0b1430; --paper:#121e42; --ink:#eef3ff; --muted:#a9b6d8; --line:#24356b;
+  --blue:#7ea0ff; --blue-soft:#1a2a5e; --red:#ff5a61; --gold:#ffc24d; --gold-soft:#3a2d0c;
+  --green:#3fd07f; --green-soft:#0f3524; --pink:#ff7aa2; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}}
+:root[data-theme="dark"]{
+  --milk:#0b1430; --paper:#121e42; --ink:#eef3ff; --muted:#a9b6d8; --line:#24356b;
+  --blue:#7ea0ff; --blue-soft:#1a2a5e; --red:#ff5a61; --gold:#ffc24d; --gold-soft:#3a2d0c;
+  --green:#3fd07f; --green-soft:#0f3524; --pink:#ff7aa2; --shadow:0 10px 30px rgba(0,0,0,.35); color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--milk);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--paper)}
+h1,h2,h3{font-family:var(--display);line-height:1.1;text-wrap:balance;margin:0}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.np{font-family:var(--display);font-weight:700}
+.eyebrow{font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem;color:var(--red)}
+section{padding-block:72px}
+.sec-head{display:grid;gap:8px;margin-bottom:32px;max-width:680px}
+.sec-head h2{font-size:clamp(2rem,4.5vw,3rem);font-weight:800}
+.sec-head p{margin:0;color:var(--muted)}
+
+/* ---------- header ---------- */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--paper);border-bottom:3px solid var(--gold)}
+.bar{display:flex;align-items:center;gap:16px;min-height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand-mark{width:44px;height:44px;border-radius:50%;background:var(--blue);display:grid;place-items:center;color:#fff;font-family:var(--display);font-weight:800;font-size:1.3rem;border:3px solid var(--gold)}
+.brand b{font-family:var(--display);font-size:1.35rem;display:block;line-height:1;color:var(--blue)}
+.brand small{color:var(--red);font-family:var(--display);font-weight:700;font-size:.95rem;line-height:1}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:4px}
+.nav-item{position:relative}
+.nav-btn{background:none;border:0;color:var(--ink);padding:10px 14px;border-radius:999px;font-weight:700;display:flex;align-items:center;gap:6px}
+.nav-btn:hover,.nav-item.open .nav-btn{background:var(--blue-soft);color:var(--blue)}
+.nav-btn svg{transition:transform .2s}
+.nav-item.open .nav-btn svg{transform:rotate(180deg)}
+.drop{position:absolute;top:calc(100% + 8px);left:0;min-width:230px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:8px;display:none}
+.nav-item.open .drop{display:block;animation:pop .18s ease-out}
+@keyframes pop{from{transform:translateY(-6px);opacity:.4}}
+.drop a{display:flex;flex-direction:column;padding:10px 12px;border-radius:10px;text-decoration:none;font-weight:700}
+.drop a span{font-weight:400;color:var(--muted);font-size:.85rem}
+.drop a:hover{background:var(--gold-soft)}
+.actions{display:flex;align-items:center;gap:8px}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--paper);color:var(--ink);display:grid;place-items:center}
+.icon-btn:hover{border-color:var(--blue);color:var(--blue)}
+.badge{position:absolute;top:-4px;right:-4px;background:var(--red);color:#fff;border-radius:999px;font-size:.72rem;font-weight:700;min-width:20px;height:20px;display:grid;place-items:center;padding:0 5px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font-weight:700;display:inline-flex;align-items:center;gap:8px;text-decoration:none;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-red{background:var(--red);color:#fff}
+.btn-gold{background:var(--gold);color:#3a2500}
+.btn-ghost{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+:root[data-theme="dark"] .btn-blue,:root[data-theme="dark"] .brand-mark{color:#0b1430}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn-blue,:root:not([data-theme="light"]) .brand-mark{color:#0b1430}}
+.g-btn{background:var(--paper);color:var(--ink);border:2px solid var(--line)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.9rem}
+.burger{display:none}
+@media (max-width:900px){
+  .burger{display:grid}
+  nav{position:fixed;inset:calc(68px + env(safe-area-inset-top,0px)) 0 auto;background:var(--paper);border-bottom:3px solid var(--gold);max-height:calc(100vh - 68px);overflow:auto;display:none;padding:12px max(16px,env(safe-area-inset-right,0px)) 16px max(16px,env(safe-area-inset-left,0px))}
+  nav.show{display:block}
+  nav ul{flex-direction:column}
+  .nav-btn{width:100%;justify-content:space-between}
+  .drop{position:static;box-shadow:none;border:0;padding:0 0 0 12px}
+  .login-label{display:none}
+}
+
+/* ---------- hero ---------- */
+.hero{background:var(--blue);color:#fff;overflow:hidden;position:relative}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:56px;background:var(--green);clip-path:polygon(0 60%,12% 30%,25% 55%,40% 20%,55% 50%,70% 15%,85% 45%,100% 25%,100% 100%,0 100%)}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;padding-block:56px 96px;position:relative;z-index:1}
+.hero h1{font-size:clamp(2.6rem,7vw,5.4rem);font-weight:800;color:#fff}
+.hero h1 .np{color:var(--gold);display:block;font-size:.8em}
+.hero p{font-size:1.2rem;max-width:520px;color:#dfe7ff}
+.hero .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.hero .btn-ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);padding:6px 14px;border-radius:999px;font-size:.92rem}
+.hero-photo{position:relative;justify-self:center;max-width:100%}
+.hero-photo img{width:360px;max-width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:200px 200px 24px 24px;border:6px solid var(--gold);display:block}
+.stamp{position:absolute;left:-26px;bottom:40px;background:var(--red);color:#fff;width:116px;height:116px;border-radius:50%;display:grid;place-items:center;text-align:center;font-family:var(--display);font-weight:800;line-height:1;transform:rotate(-12deg);border:4px dashed #fff;font-size:1.05rem;padding:8px}
+.stamp b{font-size:1.9rem;display:block}
+@media (max-width:820px){.hero-grid{grid-template-columns:1fr}.stamp{left:0}}
+
+/* ---------- ticker ---------- */
+.ticker{background:var(--gold);color:#3a2500;overflow:hidden;white-space:nowrap;font-weight:700;padding-block:10px}
+.ticker-track{display:inline-block;animation:tick 28s linear infinite}
+.ticker span{margin:0 28px}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* ---------- shop ---------- */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.tab{border:2px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 18px;font-weight:700}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--milk);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.card-art{height:150px;display:grid;place-items:center;position:relative}
+.card-art svg{width:84px;height:84px}
+.tag{position:absolute;top:12px;left:12px;background:var(--paper);color:var(--ink);font-size:.75rem;font-weight:700;padding:3px 10px;border-radius:999px}
+.card-body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card-body h3{font-size:1.3rem}
+.card-body .np{color:var(--red);font-size:1rem}
+.card-body p{margin:0;color:var(--muted);font-size:.95rem;flex:1}
+.price{font-family:var(--display);font-weight:800;font-size:1.5rem;color:var(--blue);font-variant-numeric:tabular-nums}
+.price small{font-size:.9rem;color:var(--muted);font-weight:500}
+.buy{display:flex;align-items:center;gap:8px;margin-top:8px}
+.qty{display:flex;align-items:center;border:2px solid var(--line);border-radius:999px}
+.qty button{width:34px;height:34px;border:0;background:none;color:var(--ink);font-weight:800;font-size:1.1rem}
+.qty output{min-width:42px;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.buy .btn{flex:1;justify-content:center;padding:9px 12px}
+.note{font-size:.85rem;color:var(--muted);margin-top:20px}
+
+/* ---------- owner ---------- */
+.owner{background:var(--gold-soft)}
+.owner-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:center}
+.owner-photo{position:relative}
+.owner-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:28px;display:block;box-shadow:var(--shadow)}
+.owner-photo .name-plate{position:absolute;right:-12px;bottom:-18px;background:var(--red);color:#fff;padding:12px 20px;border-radius:16px;font-family:var(--display)}
+.owner-photo .name-plate b{display:block;font-size:1.3rem;line-height:1.1}
+.owner blockquote{font-family:var(--display);font-size:clamp(1.4rem,2.6vw,1.9rem);line-height:1.3;margin:20px 0;color:var(--blue);font-weight:700}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.fact{background:var(--paper);border-radius:16px;padding:14px}
+.fact b{font-family:var(--display);font-size:1.6rem;color:var(--red);display:block;line-height:1}
+.fact span{font-size:.88rem;color:var(--muted)}
+@media (max-width:820px){.owner-grid{grid-template-columns:1fr}.facts{grid-template-columns:1fr 1fr 1fr}}
+
+/* ---------- gallery ---------- */
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:220px;gap:14px}
+.gallery button{border:0;padding:0;border-radius:20px;overflow:hidden;position:relative;background:var(--line)}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.gallery button:hover img{transform:scale(1.06)}
+.gallery figcaption{position:absolute;left:10px;bottom:10px;background:rgba(15,33,71,.8);color:#fff;font-size:.85rem;padding:4px 12px;border-radius:999px;font-weight:700}
+.gallery .big{grid-column:span 2;grid-row:span 2}
+@media (max-width:820px){.gallery{grid-template-columns:1fr 1fr;grid-auto-rows:170px}}
+.lightbox{position:fixed;inset:0;background:rgba(5,10,25,.92);z-index:90;display:grid;place-items:center;padding:24px}
+.lightbox img{max-height:85vh;max-width:100%;border-radius:16px}
+.lightbox .close{position:absolute;top:calc(16px + env(safe-area-inset-top,0px));right:calc(16px + env(safe-area-inset-right,0px));background:#fff;color:#000}
+
+/* ---------- quiz + coupons ---------- */
+.fun{background:var(--green-soft)}
+.fun-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+@media (max-width:860px){.fun-grid{grid-template-columns:1fr}}
+.panel{background:var(--paper);border-radius:26px;padding:28px;border:1px solid var(--line);min-width:0}
+.quiz-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.streak{background:var(--gold);color:#3a2500;font-weight:800;border-radius:999px;padding:4px 14px;font-size:.9rem}
+.quiz-q{font-family:var(--display);font-size:1.5rem;font-weight:700;margin:6px 0 18px}
+.opts{display:grid;gap:10px}
+.opt{text-align:left;border:2px solid var(--line);background:var(--milk);color:var(--ink);border-radius:14px;padding:12px 16px;font-weight:500}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt.right{background:var(--green);border-color:var(--green);color:#fff}
+.opt.wrong{background:var(--red);border-color:var(--red);color:#fff}
+.opt:disabled{cursor:default}
+.quiz-result{margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--gold-soft)}
+.coupons{display:grid;gap:12px}
+.coupon{display:flex;align-items:stretch;border-radius:18px;overflow:hidden;background:var(--milk);border:2px dashed var(--line)}
+.coupon .off{background:var(--red);color:#fff;font-family:var(--display);font-weight:800;padding:12px;min-width:96px;display:grid;place-items:center;text-align:center;line-height:1;font-size:1.5rem}
+.coupon .off small{display:block;font-size:.8rem;font-weight:500}
+.coupon:nth-child(2) .off{background:var(--blue)}
+.coupon:nth-child(3) .off{background:var(--green)}
+.coupon:nth-child(4) .off{background:var(--pink)}
+.coupon .info{padding:12px 14px;flex:1;min-width:0}
+.coupon code{font-weight:800;font-size:1.05rem;letter-spacing:.06em;color:var(--ink)}
+.coupon .info p{margin:2px 0 0;font-size:.88rem;color:var(--muted)}
+.coupon .copy{align-self:center;margin-right:12px;padding:8px 14px;font-size:.88rem}
+.coupon.locked{opacity:.6}
+
+/* ---------- contact / footer ---------- */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.visit img{width:100%;max-height:480px;object-fit:cover;border-radius:28px;display:block}
+@media (max-width:820px){.visit{grid-template-columns:1fr}}
+.list{list-style:none;padding:0;margin:20px 0;display:grid;gap:12px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list li::before{content:"";flex:none;width:12px;height:12px;margin-top:8px;border-radius:50%;background:var(--green)}
+footer{background:var(--ink);color:var(--milk);padding-block:36px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center}
+footer p{margin:0;opacity:.8;font-size:.92rem}
+
+/* ---------- drawer / modal ---------- */
+.scrim{position:fixed;inset:0;background:rgba(5,10,25,.55);z-index:70}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--paper);z-index:80;display:flex;flex-direction:column;box-shadow:var(--shadow);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);padding-right:env(safe-area-inset-right,0px);animation:slide .25s ease-out}
+@keyframes slide{from{transform:translateX(100%)}}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer-head h3{font-size:1.5rem}
+.drawer-body{flex:1;overflow:auto;padding:16px 20px}
+.drawer-foot{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px}
+.line-item{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.line-item b{font-family:var(--display)}
+.line-item .sub{color:var(--muted);font-size:.88rem}
+.line-item .amt{font-weight:800;font-variant-numeric:tabular-nums;text-align:right}
+.rm{background:none;border:0;color:var(--red);font-weight:700;font-size:.85rem;padding:0}
+.sum{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}
+.sum.total{font-family:var(--display);font-size:1.4rem;font-weight:800;color:var(--blue)}
+.sum.disc{color:var(--green);font-weight:700}
+.coupon-row{display:flex;gap:8px}
+input,textarea,select{font:inherit;color:var(--ink);background:var(--milk);border:2px solid var(--line);border-radius:12px;padding:10px 12px;width:100%;min-width:0}
+input:focus,textarea:focus{border-color:var(--blue);outline:none}
+label{font-weight:700;font-size:.92rem;display:grid;gap:4px}
+.empty{text-align:center;color:var(--muted);padding:40px 10px}
+.pay-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pay{border:2px solid var(--line);border-radius:14px;padding:12px;display:flex;align-items:center;gap:10px;font-weight:700;cursor:pointer}
+.pay input{width:auto}
+.pay:has(input:checked){border-color:var(--blue);background:var(--blue-soft)}
+.dot{width:14px;height:14px;border-radius:4px;flex:none}
+.modal{position:fixed;z-index:80;left:50%;top:50%;transform:translate(-50%,-50%);width:min(420px,calc(100% - 32px));background:var(--paper);border-radius:24px;padding:28px;box-shadow:var(--shadow);display:grid;gap:14px;max-height:90vh;overflow:auto}
+.modal h3{font-size:1.6rem}
+.demo-note{background:var(--gold-soft);border-radius:12px;padding:10px 12px;font-size:.88rem}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--milk);padding:12px 22px;border-radius:999px;font-weight:700;z-index:100;box-shadow:var(--shadow);max-width:calc(100% - 32px);text-align:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a class="brand" href="#home" aria-label="North Dairy home">
+      <span class="brand-mark">उ</span>
+      <span><b>North Dairy</b><small>उत्तरी डेरी</small></span>
+    </a>
+    <nav id="nav" aria-label="Main">
+      <ul>
+        <li class="nav-item"><button class="nav-btn" aria-expanded="false">Shop <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="drop">
+            <a href="#shop" data-cat="all">All products<span>Everything we make fresh</span></a>
+            <a href="#shop" data-cat="milk">Milk &amp; Curd<span>दूध, दही, मही, लस्सी</span></a>
+            <a href="#shop" data-cat="fat">Ghee &amp; Butter<span>घ्यू, नौनी, क्रिम</span></a>
+            <a href="#shop" data-cat="cheese">Paneer &amp; Cheese<span>पनिर, छुर्पी, खुवा</span></a>
+            <a href="#shop" data-cat="treat">Sweets &amp; Treats<span>Ice cream, rasbari</span></a>
+          </div></li>
+        <li class="nav-item"><button class="nav-btn" aria-expanded="false">About <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="drop">
+            <a href="#owner">Our owner<span>Bodraj Timalsena</span></a>
+            <a href="#gallery">Farm &amp; shop<span>Photo gallery</span></a>
+            <a href="#visit">Visit us<span>Shop and delivery</span></a>
+          </div></li>
+        <li class="nav-item"><button class="nav-btn" aria-expanded="false">Offers <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2"/></svg></button>
+          <div class="drop">
+            <a href="#fun">Daily quiz<span>Answer right, win a coupon</span></a>
+            <a href="#coupons">Coupons<span>Codes for your cart</span></a>
+          </div></li>
+      </ul>
+    </nav>
+    <div class="actions">
+      <button class="btn g-btn" id="loginBtn" type="button">
+        <svg width="18" height="18" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3 0 5.8 1.1 7.9 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>
+        <span class="login-label">Sign in</span>
+      </button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Switch light or dark">
+        <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1111.2 3a7 7 0 009.8 9.8z" fill="currentColor"/></svg>
+      </button>
+      <button class="icon-btn" id="cartBtn" type="button" aria-label="Open cart">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.4 11.2a2 2 0 002 1.6h7.9a2 2 0 002-1.5L21 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="20.5" r="1.5" fill="currentColor"/><circle cx="17" cy="20.5" r="1.5" fill="currentColor"/></svg>
+        <span class="badge" id="cartCount">0</span>
+      </button>
+      <button class="icon-btn burger" id="burger" type="button" aria-label="Menu" aria-expanded="false">
+        <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="home">
+  <div class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow" style="color:var(--gold)">Fresh from our own farm</p>
+        <h1><span class="np">उत्तरी डेरी</span>North Dairy</h1>
+        <p>Milk from our cows, set into curd, churned into ghee and pressed into paneer the same day. Order online and we deliver it fresh.</p>
+        <div class="ctas">
+          <a class="btn btn-gold" href="#shop">Order now</a>
+          <a class="btn btn-ghost" href="#fun">Play today's quiz</a>
+        </div>
+        <div class="chips">
+          <span class="chip">दूध Milk Rs 90/L</span>
+          <span class="chip">दही Curd Rs 120/kg</span>
+          <span class="chip">eSewa · Khalti · Card</span>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="img/farm.jpg" alt="Bodraj Timalsena at North Dairy Farm, with cows in the shed behind him">
+        <div class="stamp"><span><b>100%</b>farm fresh</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ticker" aria-hidden="true"><div class="ticker-track">
+    <span>Use DOODH10 for 10% off orders over Rs 500</span><span>Free delivery on orders over Rs 1,000</span><span>Pure cow ghee Rs 1,250/kg</span><span>New quiz every day</span>
+    <span>Use DOODH10 for 10% off orders over Rs 500</span><span>Free delivery on orders over Rs 1,000</span><span>Pure cow ghee Rs 1,250/kg</span><span>New quiz every day</span>
+  </div></div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Order online · अर्डर गर्नुहोस्</span>
+        <h2>Today's dairy</h2>
+        <p>Pick a quantity, add to cart, and pay with eSewa, Khalti, card or cash on delivery.</p>
+      </div>
+      <div class="tabs" role="group" aria-label="Filter products">
+        <button class="tab" data-cat="all" aria-pressed="true">All</button>
+        <button class="tab" data-cat="milk" aria-pressed="false">Milk &amp; Curd</button>
+        <button class="tab" data-cat="fat" aria-pressed="false">Ghee &amp; Butter</button>
+        <button class="tab" data-cat="cheese" aria-pressed="false">Paneer &amp; Cheese</button>
+        <button class="tab" data-cat="treat" aria-pressed="false">Treats</button>
+      </div>
+      <div class="grid" id="products"></div>
+      <p class="note">Prices in Nepali rupees. Milk and curd are North Dairy's own prices; other items follow current Kathmandu market rates (Nov 2026).</p>
+    </div>
+  </section>
+
+  <section class="owner" id="owner">
+    <div class="wrap owner-grid">
+      <div class="owner-photo">
+        <img src="img/office.jpg" alt="Bodraj Timalsena at his desk in the North Dairy office">
+        <div class="name-plate"><b>Bodraj Timalsena</b>Owner · सञ्चालक</div>
+      </div>
+      <div>
+        <span class="eyebrow">Meet the owner</span>
+        <h2 style="font-size:clamp(2rem,4.5vw,3rem)">Bodraj Timalsena</h2>
+        <blockquote>"Every glass of milk we sell comes from cows we know by name."</blockquote>
+        <p>Bodraj runs North Dairy from the farm shed to the shop counter. He still milks by hand on the farm, keeps the shop stocked every morning, and checks every batch of ghee and paneer before it goes out.</p>
+        <div class="facts">
+          <div class="fact"><b>5</b><span>core products on our sign</span></div>
+          <div class="fact"><b>Daily</b><span>fresh milk collection</span></div>
+          <div class="fact"><b>Farm</b><span>to shop, no middlemen</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Gallery · तस्बिरहरू</span>
+        <h2>From the farm to your door</h2>
+      </div>
+      <div class="gallery" id="galleryGrid"></div>
+    </div>
+  </section>
+
+  <section class="fun" id="fun">
+    <div class="wrap">
+      <div class="sec-head">
+        <span class="eyebrow">Play &amp; save</span>
+        <h2>Daily quiz and coupons</h2>
+        <p>One new dairy question every day. Get it right and unlock a 12% coupon for your next order.</p>
+      </div>
+      <div class="fun-grid">
+        <div class="panel" id="quizPanel">
+          <div class="quiz-top"><span class="eyebrow" id="quizDate">Today's question</span><span class="streak" id="streak">Streak 0</span></div>
+          <div class="quiz-q" id="quizQ"></div>
+          <div class="opts" id="quizOpts"></div>
+          <div class="quiz-result" id="quizResult" hidden></div>
+        </div>
+        <div class="panel" id="coupons">
+          <span class="eyebrow">Coupon codes</span>
+          <h3 style="font-size:1.6rem;margin:6px 0 16px">Copy a code, use it at checkout</h3>
+          <div class="coupons" id="couponList"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="visit">
+    <div class="wrap visit">
+      <img src="img/shop-front.jpg" alt="The North Dairy shop front with its blue and red sign">
+      <div>
+        <span class="eyebrow">Visit the shop · स्वागतम्</span>
+        <h2 style="font-size:clamp(2rem,4.5vw,3rem)">Come say namaste</h2>
+        <p>Look for the blue उत्तरी डेरी sign. Drop by the counter or order here and we'll bring it to you.</p>
+        <ul class="list">
+          <li>Milk, curd, paneer, ghee and butter from our own farm</li>
+          <li>Home delivery, free on orders over Rs 1,000</li>
+          <li>Pay with eSewa, Khalti, card or cash</li>
+        </ul>
+        <a class="btn btn-red" href="#shop">Start an order</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div><b class="np" style="font-size:1.4rem">उत्तरी डेरी · North Dairy</b><p>Owned by Bodraj Timalsena</p></div>
+    <p>Demo website: sign-in and payments are simulated.</p>
+  </div>
+</footer>
+
+<div id="layer"></div>
+<div class="toast" id="toast" hidden></div>
+
+<script>
+(function(){
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const store={get(k,d){try{const v=localStorage.getItem('nd_'+k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem('nd_'+k,JSON.stringify(v))}catch(e){}}};
+const rs=n=>'Rs '+Math.round(n).toLocaleString('en-IN');
+
+/* ---------- icons ---------- */
+const I={
+ bottle:c=>`<svg viewBox="0 0 64 64"><path d="M24 6h16v8l6 10v30a4 4 0 01-4 4H22a4 4 0 01-4-4V24l6-10z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M18 34h28v20a4 4 0 01-4 4H22a4 4 0 01-4-4z" fill="${c}"/><rect x="22" y="2" width="20" height="6" rx="2" fill="${c}"/></svg>`,
+ bowl:c=>`<svg viewBox="0 0 64 64"><ellipse cx="32" cy="26" rx="26" ry="8" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M6 26c0 16 12 28 26 28s26-12 26-28" fill="${c}"/><ellipse cx="32" cy="26" rx="20" ry="5" fill="#fff"/></svg>`,
+ jar:c=>`<svg viewBox="0 0 64 64"><rect x="16" y="6" width="32" height="10" rx="3" fill="${c}"/><path d="M14 18h36v36a6 6 0 01-6 6H20a6 6 0 01-6-6z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M14 30h36v24a6 6 0 01-6 6H20a6 6 0 01-6-6z" fill="#ffc94d"/><rect x="22" y="36" width="20" height="12" rx="3" fill="${c}"/></svg>`,
+ block:c=>`<svg viewBox="0 0 64 64"><path d="M8 24l24-12 24 12v22L32 58 8 46z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M8 24l24 12 24-12M32 36v22" fill="none" stroke="${c}" stroke-width="3"/><circle cx="20" cy="40" r="3" fill="${c}"/><circle cx="44" cy="42" r="3" fill="${c}"/></svg>`,
+ glass:c=>`<svg viewBox="0 0 64 64"><path d="M16 8h32l-4 50H20z" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M18 24h28l-3 34H21z" fill="${c}"/><path d="M40 2l-4 20" stroke="${c}" stroke-width="3"/></svg>`,
+ cone:c=>`<svg viewBox="0 0 64 64"><circle cx="32" cy="22" r="14" fill="${c}"/><circle cx="22" cy="26" r="9" fill="#fff" stroke="${c}" stroke-width="3"/><path d="M18 32h28L32 62z" fill="#e8a54b" stroke="#a8641c" stroke-width="2"/></svg>`,
+ ball:c=>`<svg viewBox="0 0 64 64"><path d="M6 30h52a26 20 0 01-52 0z" fill="#fff" stroke="${c}" stroke-width="3"/><circle cx="22" cy="24" r="10" fill="#fff4dc" stroke="${c}" stroke-width="3"/><circle cx="42" cy="24" r="10" fill="#fff4dc" stroke="${c}" stroke-width="3"/></svg>`
+};
+
+/* ---------- products ---------- */
+const P=[
+ {id:'milk',cat:'milk',name:'Fresh Cow Milk',np:'ताजा दूध',price:90,unit:'litre',step:.5,min:.5,icon:'bottle',col:'#1739a8',bg:'#e7eeff',tag:'Best seller',d:'Collected every morning from our farm. Boil and enjoy.'},
+ {id:'curd',cat:'milk',name:'Curd',np:'दही',price:120,unit:'kg',step:.5,min:.5,icon:'bowl',col:'#e3262f',bg:'#ffe6e7',tag:'Set daily',d:'Thick, creamy curd set fresh every day.'},
+ {id:'mohi',cat:'milk',name:'Buttermilk',np:'मही',price:60,unit:'litre',step:.5,min:.5,icon:'bottle',col:'#1f9d55',bg:'#e2f6ea',d:'Cool, tangy mohi left over from churning nauni.'},
+ {id:'lassi',cat:'milk',name:'Sweet Lassi',np:'लस्सी',price:60,unit:'glass',step:1,min:1,icon:'glass',col:'#ff5b8a',bg:'#ffe5ee',d:'Curd whipped with sugar. 300 ml glass.'},
+ {id:'ghee',cat:'fat',name:'Pure Cow Ghee',np:'शुद्ध घ्यू',price:1250,unit:'kg',step:.5,min:.5,icon:'jar',col:'#c77700',bg:'#fff3d6',tag:'Festival pick',d:'Slow-cooked from our own nauni. Rich and grainy.'},
+ {id:'butter',cat:'fat',name:'Butter',np:'नौनी',price:1000,unit:'kg',step:.25,min:.25,icon:'block',col:'#d49a00',bg:'#fff6d1',d:'Hand-churned fresh butter, lightly salted on request.'},
+ {id:'cream',cat:'fat',name:'Fresh Cream',np:'क्रिम / मलाई',price:650,unit:'kg',step:.25,min:.25,icon:'bowl',col:'#8a5cf6',bg:'#efe8ff',d:'Skimmed malai for kheer, sweets and coffee.'},
+ {id:'paneer',cat:'cheese',name:'Paneer',np:'पनिर',price:1000,unit:'kg',step:.25,min:.25,icon:'block',col:'#1739a8',bg:'#e7eeff',tag:'Soft & fresh',d:'Soft cottage cheese pressed the same day.'},
+ {id:'chhurpi',cat:'cheese',name:'Hard Chhurpi',np:'छुर्पी',price:1800,unit:'kg',step:.25,min:.25,icon:'block',col:'#7a4b1f',bg:'#f6eadb',d:'Traditional hard cheese, sun-dried. Great to chew.'},
+ {id:'khuwa',cat:'cheese',name:'Khuwa',np:'खुवा',price:900,unit:'kg',step:.25,min:.25,icon:'bowl',col:'#e3262f',bg:'#ffe6e7',d:'Reduced milk solids for barfi, peda and halwa.'},
+ {id:'rasbari',cat:'treat',name:'Rasbari',np:'रसबरी',price:40,unit:'piece',step:1,min:1,icon:'ball',col:'#ff5b8a',bg:'#ffe5ee',d:'Soft paneer balls soaked in light syrup.'},
+ {id:'icecream',cat:'treat',name:'Ice Cream Cup',np:'आइसक्रिम',price:80,unit:'cup',step:1,min:1,icon:'cone',col:'#1f9d55',bg:'#e2f6ea',d:'Made with our milk. Vanilla or mango, 100 ml.'}
+];
+const qtys={}; P.forEach(p=>qtys[p.id]=p.step>=1?1:1);
+const fmtQ=(p,q)=>p.step>=1?q:(q%1===0?q:q.toFixed(2).replace(/0$/,''));
+
+function renderProducts(cat){
+  $('#products').innerHTML=P.filter(p=>cat==='all'||p.cat===cat).map(p=>`
+   <article class="card">
+     <div class="card-art" style="background:${p.bg}">${p.tag?`<span class="tag">${p.tag}</span>`:''}${I[p.icon](p.col)}</div>
+     <div class="card-body">
+       <span class="np">${p.np}</span>
+       <h3>${p.name}</h3>
+       <p>${p.d}</p>
+       <div class="price">${rs(p.price)} <small>/ ${p.unit}</small></div>
+       <div class="buy">
+         <div class="qty"><button type="button" data-dec="${p.id}" aria-label="Less">−</button><output id="q-${p.id}">${fmtQ(p,qtys[p.id])}</output><button type="button" data-inc="${p.id}" aria-label="More">+</button></div>
+         <button class="btn btn-blue" type="button" data-add="${p.id}">Add</button>
+       </div>
+     </div>
+   </article>`).join('');
+}
+function setCat(cat){$$('.tab').forEach(t=>t.setAttribute('aria-pressed',t.dataset.cat===cat));renderProducts(cat)}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>setCat(t.dataset.cat)));
+$('#products').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const id=b.dataset.inc||b.dataset.dec||b.dataset.add;const p=P.find(x=>x.id===id);if(!p)return;
+  if(b.dataset.inc){qtys[id]=Math.min(50,+(qtys[id]+p.step).toFixed(2))}
+  if(b.dataset.dec){qtys[id]=Math.max(p.min,+(qtys[id]-p.step).toFixed(2))}
+  if(b.dataset.add){addToCart(id,qtys[id]);return}
+  $('#q-'+id).textContent=fmtQ(p,qtys[id]);
+});
+
+/* ---------- nav ---------- */
+$$('.nav-btn').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();const li=b.parentElement;const open=!li.classList.contains('open');
+  $$('.nav-item').forEach(x=>{x.classList.remove('open');x.querySelector('.nav-btn').setAttribute('aria-expanded','false')});
+  if(open){li.classList.add('open');b.setAttribute('aria-expanded','true')}
+}));
+document.addEventListener('click',()=>$$('.nav-item').forEach(x=>x.classList.remove('open')));
+$$('.drop a').forEach(a=>a.addEventListener('click',()=>{if(a.dataset.cat)setCat(a.dataset.cat);$('#nav').classList.remove('show');$('#burger').setAttribute('aria-expanded','false')}));
+$('#burger').addEventListener('click',e=>{e.stopPropagation();const s=$('#nav').classList.toggle('show');$('#burger').setAttribute('aria-expanded',s)});
+
+/* ---------- theme ---------- */
+$('#themeBtn').addEventListener('click',()=>{
+  const root=document.documentElement;const cur=root.dataset.theme||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  root.dataset.theme=cur==='dark'?'light':'dark';store.set('theme',root.dataset.theme);
+});
+const savedTheme=store.get('theme',null);if(savedTheme)document.documentElement.dataset.theme=savedTheme;
+
+/* ---------- toast ---------- */
+let tt;function toast(m){const t=$('#toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2400)}
+
+/* ---------- coupons ---------- */
+const C={
+ DOODH10:{label:'10%',sub:'off',desc:'10% off orders over Rs 500',min:500,calc:s=>s*.10},
+ GHEE100:{label:'Rs 100',sub:'off ghee',desc:'Rs 100 off when you buy 1 kg+ of ghee',min:0,calc:(s,cart)=>((cart.ghee||0)>=1?100:0),cond:'Add 1 kg or more of ghee'},
+ PAHILO15:{label:'15%',sub:'first order',desc:'15% off your first order, max Rs 300',min:300,calc:s=>Math.min(300,s*.15)},
+ QUIZ12:{label:'12%',sub:'quiz prize',desc:'Unlocked by today\'s quiz. 12% off any order',min:0,calc:s=>s*.12,locked:true}
+};
+function quizWon(){return store.get('quizWin',null)===todayKey()}
+function renderCoupons(){
+  $('#couponList').innerHTML=Object.entries(C).map(([code,c])=>{
+    const locked=c.locked&&!quizWon();
+    return `<div class="coupon${locked?' locked':''}"><div class="off"><span>${c.label}<small>${c.sub}</small></span></div>
+     <div class="info"><code>${locked?'••••••':code}</code><p>${locked?'Answer today\'s quiz correctly to unlock':c.desc}</p></div>
+     ${locked?'':`<button class="btn btn-ghost copy" type="button" data-copy="${code}">Copy</button>`}</div>`}).join('');
+}
+$('#couponList').addEventListener('click',e=>{
+  const b=e.target.closest('[data-copy]');if(!b)return;const code=b.dataset.copy;
+  const done=()=>{b.textContent='Copied';toast(code+' copied. Paste it in your cart.');setTimeout(()=>b.textContent='Copy',1600)};
+  try{navigator.clipboard.writeText(code).then(done,()=>{applied=code;saveCart();done()})}catch(err){applied=code;saveCart();done()}
+});
+
+/* ---------- quiz ---------- */
+const Q=[
+ {q:'How many litres of milk does it roughly take to make 1 kg of ghee?',o:['About 5 litres','About 10 litres','About 25 litres','About 60 litres'],a:2,why:'Milk becomes cream, cream becomes nauni, and nauni is cooked down to ghee. It takes roughly 25 litres.'},
+ {q:'What is "mohi" in a Nepali kitchen?',o:['Sweet yoghurt','Buttermilk left after churning butter','Boiled milk skin','Cheese water'],a:1,why:'Mohi is the tangy liquid left after churning curd into nauni (butter).'},
+ {q:'Which hard cheese is famous in the hills of Nepal?',o:['Mozzarella','Chhurpi','Feta','Brie'],a:1,why:'Chhurpi is a traditional hard cheese made from cow or yak milk.'},
+ {q:'Which nutrient is milk best known for?',o:['Iron','Calcium','Vitamin C','Fibre'],a:1,why:'Milk is a top source of calcium, which keeps bones and teeth strong.'},
+ {q:'Paneer is made by curdling hot milk with…',o:['Salt','Sugar','Lemon juice or vinegar','Baking soda'],a:2,why:'An acid like lemon juice splits milk into curds and whey. Pressed curds become paneer.'},
+ {q:'Which festival is famous for eating curd and beaten rice (dahi-chiura)?',o:['Tihar','Holi','Asar 15, Paddy Day','Lhosar'],a:2,why:'On Asar 15 (Ropain Day) people eat dahi-chiura in the paddy fields.'},
+ {q:'Why do we boil fresh farm milk before drinking?',o:['To make it sweeter','To kill harmful bacteria','To add vitamins','To make it thicker'],a:1,why:'Boiling kills germs and makes raw milk safe and longer-lasting.'},
+ {q:'What is "khuwa"?',o:['Milk reduced until thick and solid','A kind of curd','Butter with salt','Frozen milk'],a:0,why:'Khuwa is milk cooked down to solids, used for barfi and peda.'},
+ {q:'About how much of cow milk is water?',o:['50%','65%','87%','99%'],a:2,why:'Cow milk is about 87% water. The rest is fat, protein, sugar and minerals.'},
+ {q:'What is the natural sugar in milk called?',o:['Glucose','Lactose','Fructose','Sucrose'],a:1,why:'Lactose is milk sugar. People who can\'t digest it are lactose intolerant.'},
+ {q:'Which part of milk rises to the top when it rests?',o:['Whey','Cream (malai)','Protein','Water'],a:1,why:'Fat is lighter, so cream (malai) rises to the top.'},
+ {q:'What turns milk into curd?',o:['Good bacteria','Heat alone','Salt','Ice'],a:0,why:'A spoon of old curd adds lactic acid bacteria that set the milk into curd overnight.'},
+ {q:'How long can good ghee keep without a fridge?',o:['1 day','1 week','Several months','It must be frozen'],a:2,why:'Ghee has almost no water, so it keeps for months in a clean, closed jar.'},
+ {q:'Rasbari is made from which dairy product?',o:['Khuwa','Paneer (chhena)','Butter','Ghee'],a:1,why:'Rasbari balls are kneaded fresh paneer (chhena) cooked in syrup.'}
+];
+function todayKey(){const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()}
+function dayIndex(){const d=new Date();return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/864e5)}
+function renderQuiz(){
+  const item=Q[dayIndex()%Q.length];const done=store.get('quizDone',null);const answered=done&&done.day===todayKey();
+  $('#quizDate').textContent='Question for '+new Date().toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'short'});
+  $('#streak').textContent='Streak '+store.get('streak',{n:0}).n;
+  $('#quizQ').textContent=item.q;
+  $('#quizOpts').innerHTML=item.o.map((o,i)=>`<button class="opt" type="button" data-i="${i}">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+  if(answered)showAnswer(item,done.pick,false);
+}
+function showAnswer(item,pick,fresh){
+  $$('.opt').forEach((b,i)=>{b.disabled=true;if(i===item.a)b.classList.add('right');else if(i===pick)b.classList.add('wrong')});
+  const r=$('#quizResult');r.hidden=false;
+  if(pick===item.a){r.innerHTML=`<b>Correct!</b> ${item.why}<br>Your prize: code <b>QUIZ12</b> for 12% off today. <button class="btn btn-gold" type="button" id="useQuiz" style="margin-top:8px">Apply to my cart</button>`;}
+  else r.innerHTML=`<b>Not this time.</b> ${item.why} Come back tomorrow for a new question.`;
+  const u=$('#useQuiz');if(u)u.onclick=()=>{applied='QUIZ12';saveCart();renderCart();toast('QUIZ12 applied to your cart')};
+}
+$('#quizOpts').addEventListener('click',e=>{
+  const b=e.target.closest('.opt');if(!b||b.disabled)return;const item=Q[dayIndex()%Q.length];const pick=+b.dataset.i;
+  store.set('quizDone',{day:todayKey(),pick});
+  const s=store.get('streak',{n:0,last:null});const y=new Date();y.setDate(y.getDate()-1);const yk=y.getFullYear()+'-'+(y.getMonth()+1)+'-'+y.getDate();
+  if(pick===item.a){store.set('quizWin',todayKey());store.set('streak',{n:s.last===yk?s.n+1:1,last:todayKey()});toast('Correct! QUIZ12 unlocked')}
+  else{store.set('streak',{n:0,last:null})}
+  $('#streak').textContent='Streak '+store.get('streak',{n:0}).n;
+  showAnswer(item,pick,true);renderCoupons();
+});
+
+/* ---------- gallery ---------- */
+const G=[
+ {src:'img/farm.jpg',cap:'North Dairy Farm',alt:'Bodraj at the North Dairy Farm shed',big:true},
+ {src:'img/milking.jpg',cap:'Morning milking',alt:'Bodraj hand-milking a cow into a steel bucket'},
+ {src:'img/shop-front.jpg',cap:'Our shop',alt:'North Dairy shop front with its sign'},
+ {src:'img/shop-desk.jpg',cap:'At the counter',alt:'Bodraj seated at the shop counter'},
+ {src:'img/office.jpg',cap:'Head office',alt:'Bodraj at his office desk'}
+];
+$('#galleryGrid').innerHTML=G.map((g,i)=>`<button type="button" class="${g.big?'big':''}" data-g="${i}" aria-label="Open photo: ${g.cap}"><img src="${g.src}" alt="${g.alt}" loading="lazy"><figcaption>${g.cap}</figcaption></button>`).join('');
+$('#galleryGrid').addEventListener('click',e=>{
+  const b=e.target.closest('[data-g]');if(!b)return;const g=G[+b.dataset.g];
+  openLayer(`<div class="lightbox" data-close><button class="icon-btn close" type="button" data-close aria-label="Close">✕</button><img src="${g.src}" alt="${g.alt}"></div>`);
+});
+
+/* ---------- cart ---------- */
+let cart=store.get('cart',{}); let applied=store.get('coupon',null);
+function saveCart(){store.set('cart',cart);store.set('coupon',applied);updateCount()}
+function updateCount(){$('#cartCount').textContent=Object.keys(cart).length}
+function addToCart(id,q){cart[id]=+((cart[id]||0)+q).toFixed(2);saveCart();const p=P.find(x=>x.id===id);toast(`Added ${fmtQ(p,q)} ${p.unit} ${p.name}`);
+  $('#cartBtn').animate([{transform:'scale(1)'},{transform:'scale(1.25)'},{transform:'scale(1)'}],{duration:350})}
+function totals(){
+  const sub=Object.entries(cart).reduce((s,[id,q])=>s+P.find(p=>p.id===id).price*q,0);
+  let disc=0,msg='';
+  if(applied&&C[applied]){const c=C[applied];
+    if(c.locked&&!quizWon()){msg='Win today\'s quiz to use QUIZ12'}
+    else if(sub<c.min){msg=`${applied} needs an order over ${rs(c.min)}`}
+    else{disc=c.calc(sub,cart);if(!disc&&c.cond)msg=c.cond}}
+  const del=sub===0||sub-disc>=1000?0:60;
+  return{sub,disc,del,total:Math.max(0,sub-disc+del),msg};
+}
+function renderCart(){
+  const box=$('#cartInner');if(!box)return;const t=totals();const ids=Object.keys(cart);
+  box.querySelector('.drawer-body').innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `
+    <div class="line-item"><div><b>${p.name}</b> <span class="sub">${p.np}</span><div class="sub">${fmtQ(p,cart[id])} ${p.unit} × ${rs(p.price)}</div></div>
+    <div class="amt">${rs(p.price*cart[id])}<br><span class="qty" style="display:inline-flex;margin-top:4px"><button type="button" data-cdec="${id}" aria-label="Less">−</button><button type="button" data-cinc="${id}" aria-label="More">+</button></span></div>
+    <button class="rm" type="button" data-rm="${id}">Remove</button></div>`}).join(''):`<div class="empty"><p class="np" style="font-size:1.4rem;color:var(--ink)">Your cart is empty</p><p>Add milk, curd or ghee from the shop.</p></div>`;
+  box.querySelector('.drawer-foot').innerHTML=`
+    <div class="coupon-row"><input id="couponInput" placeholder="Coupon code" value="${applied||''}" aria-label="Coupon code"><button class="btn btn-gold" type="button" id="applyCoupon">Apply</button></div>
+    ${t.msg?`<div class="sub" style="color:var(--red);font-size:.88rem">${t.msg}</div>`:''}
+    <div class="sum"><span>Subtotal</span><span>${rs(t.sub)}</span></div>
+    ${t.disc?`<div class="sum disc"><span>Discount (${applied})</span><span>− ${rs(t.disc)}</span></div>`:''}
+    <div class="sum"><span>Delivery</span><span>${t.del?rs(t.del):'Free'}</span></div>
+    <div class="sum total"><span>Total</span><span>${rs(t.total)}</span></div>
+    <button class="btn btn-red" type="button" id="checkoutBtn" ${ids.length?'':'disabled'} style="justify-content:center;${ids.length?'':'opacity:.5'}">Checkout</button>`;
+}
+function openCart(){
+  openLayer(`<div class="scrim" data-close></div><aside class="drawer" id="cartInner" role="dialog" aria-label="Your cart"><div class="drawer-head"><h3>Your cart</h3><button class="icon-btn" type="button" data-close aria-label="Close cart">✕</button></div><div class="drawer-body"></div><div class="drawer-foot"></div></aside>`);
+  renderCart();
+}
+$('#cartBtn').addEventListener('click',openCart);
+$('#layer').addEventListener('click',e=>{
+  const t=e.target;
+  if(t.closest('[data-close]')&&(t.hasAttribute('data-close')||t.closest('button[data-close]'))){closeLayer();return}
+  const b=t.closest('button');if(!b)return;
+  if(b.dataset.rm){delete cart[b.dataset.rm];saveCart();renderCart()}
+  if(b.dataset.cinc||b.dataset.cdec){const id=b.dataset.cinc||b.dataset.cdec;const p=P.find(x=>x.id===id);
+    cart[id]=+(cart[id]+(b.dataset.cinc?p.step:-p.step)).toFixed(2);if(cart[id]<p.min)delete cart[id];saveCart();renderCart()}
+  if(b.id==='applyCoupon'){const v=$('#couponInput').value.trim().toUpperCase();
+    if(!v){applied=null}else if(!C[v]){toast('That code doesn\'t exist. Check the Coupons section.');return}else applied=v;
+    saveCart();renderCart();if(v)toast(totals().disc?v+' applied':'Code saved: '+(totals().msg||v))}
+  if(b.id==='checkoutBtn'&&Object.keys(cart).length)openCheckout();
+  if(b.id==='doLogin')doLogin();
+});
+
+/* ---------- checkout ---------- */
+function openCheckout(){
+  const u=store.get('user',null);const t=totals();
+  openLayer(`<div class="scrim" data-close></div><form class="modal" id="coForm" novalidate>
+    <h3>Checkout</h3>
+    <label for="coName">Full name<input id="coName" required value="${u?u.name:''}"></label>
+    <label for="coPhone">Mobile number<input id="coPhone" inputmode="tel" required placeholder="98XXXXXXXX"></label>
+    <label for="coAddr">Delivery address<textarea id="coAddr" rows="2" required placeholder="Tole, ward, city"></textarea></label>
+    <div><b style="font-size:.92rem">Pay with</b><div class="pay-opts" style="margin-top:6px">
+      <label class="pay"><input type="radio" name="pay" value="eSewa" checked><span class="dot" style="background:#60bb46"></span>eSewa</label>
+      <label class="pay"><input type="radio" name="pay" value="Khalti"><span class="dot" style="background:#5c2d91"></span>Khalti</label>
+      <label class="pay"><input type="radio" name="pay" value="Card"><span class="dot" style="background:#1739a8"></span>Debit / Credit card</label>
+      <label class="pay"><input type="radio" name="pay" value="Cash on delivery"><span class="dot" style="background:#ffb21e"></span>Cash on delivery</label>
+    </div></div>
+    <div class="sum total"><span>Pay</span><span>${rs(t.total)}</span></div>
+    <p class="demo-note">Demo checkout: no money is charged. Live eSewa, Khalti and card payments need merchant accounts connected to a server.</p>
+    <p id="coErr" class="sub" style="color:var(--red);margin:0" hidden></p>
+    <div style="display:flex;gap:8px"><button class="btn btn-ghost" type="button" data-close>Back</button><button class="btn btn-red" type="submit" style="flex:1;justify-content:center">Place order</button></div>
+  </form>`);
+  $('#coForm').addEventListener('submit',e=>{
+    e.preventDefault();const name=$('#coName').value.trim(),ph=$('#coPhone').value.replace(/\D/g,''),ad=$('#coAddr').value.trim();
+    const err=!name?'Enter your name.':!/^9\d{9}$/.test(ph)?'Enter a 10-digit mobile number starting with 9.':!ad?'Enter a delivery address.':'';
+    if(err){const el=$('#coErr');el.textContent=err;el.hidden=false;return}
+    const pay=document.querySelector('input[name="pay"]:checked').value;const no='ND-'+Math.floor(100000+Math.random()*900000);const tot=totals().total;
+    cart={};if(applied==='PAHILO15')applied=null;saveCart();
+    openLayer(`<div class="scrim" data-close></div><div class="modal" style="text-align:center">
+      <div style="width:72px;height:72px;border-radius:50%;background:var(--green);display:grid;place-items:center;margin:0 auto"><svg width="36" height="36" viewBox="0 0 24 24"><path d="M5 12l5 5 9-10" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <h3>धन्यवाद, ${name.split(' ')[0].replace(/[<>&"]/g,'')}!</h3>
+      <p style="margin:0">Order <b>${no}</b> for <b>${rs(tot)}</b> is placed (demo). Payment: ${pay}.</p>
+      <button class="btn btn-blue" type="button" data-close style="justify-content:center">Continue shopping</button></div>`);
+  });
+}
+
+/* ---------- login ---------- */
+function paintUser(){
+  const u=store.get('user',null);const b=$('#loginBtn');
+  if(u){b.innerHTML=`<span class="avatar">${u.name.trim()[0].toUpperCase().replace(/[<>&"]/g,'')}</span><span class="login-label">${u.name.split(' ')[0].replace(/[<>&"]/g,'')}</span>`}
+}
+$('#loginBtn').addEventListener('click',()=>{
+  const u=store.get('user',null);
+  if(u){openLayer(`<div class="scrim" data-close></div><div class="modal"><h3>Namaste, ${u.name.replace(/[<>&"]/g,'')}</h3><p style="margin:0">${u.email.replace(/[<>&"]/g,'')}</p><div style="display:flex;gap:8px"><button class="btn btn-ghost" type="button" data-close>Close</button><button class="btn btn-red" type="button" id="logout">Sign out</button></div></div>`);
+    $('#logout').onclick=()=>{store.set('user',null);location.reload()};return}
+  openLayer(`<div class="scrim" data-close></div><div class="modal">
+    <h3>Sign in to North Dairy</h3>
+    <p style="margin:0;color:var(--muted)">Save your details for faster checkout.</p>
+    <label for="lgName">Your name<input id="lgName" autocomplete="name"></label>
+    <label for="lgEmail">Gmail address<input id="lgEmail" type="email" autocomplete="email" placeholder="you@gmail.com"></label>
+    <p id="lgErr" class="sub" style="color:var(--red);margin:0" hidden></p>
+    <button class="btn g-btn" type="button" id="doLogin" style="justify-content:center">${$('#loginBtn svg').outerHTML} Continue with Google</button>
+    <p class="demo-note">Demo sign-in: we don't ask for a password. Real Google login needs a Google Cloud client ID set up for the live site.</p>
+    <button class="btn btn-ghost" type="button" data-close style="justify-content:center">Cancel</button></div>`);
+});
+function doLogin(){
+  const n=$('#lgName').value.trim(),em=$('#lgEmail').value.trim();
+  if(!n||!/^\S+@\S+\.\S+$/.test(em)){const e=$('#lgErr');e.textContent='Enter your name and a valid email.';e.hidden=false;return}
+  store.set('user',{name:n,email:em});paintUser();closeLayer();toast('Signed in as '+n);
+}
+
+/* ---------- layer ---------- */
+function openLayer(html){$('#layer').innerHTML=html;document.body.style.overflow='hidden';const f=$('#layer').querySelector('input,button');if(f)f.focus()}
+function closeLayer(){$('#layer').innerHTML='';document.body.style.overflow=''}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLayer()});
+
+renderProducts('all');renderCoupons();renderQuiz();updateCount();paintUser();
+})();
+</script>
+</body>
+</html>
