@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DDM Important Questions</title>
+<meta property="og:title" content="DDM Important Questions (Final Exam)">
+<meta property="og:description" content="Most repeated questions with answers. Tap to open.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Mukta:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#eef1f6;--paper:#fff;--ink:#1d2433;--muted:#667085;--line:#dfe3ea;--red:#e3262f;--blue:#1739a8;--gold:#ffb21e;--green:#1f9d55}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:"Mukta",system-ui,sans-serif;display:grid;place-items:center;padding:24px max(16px,env(safe-area-inset-left,0px));overflow:hidden}
+.doc{width:min(420px,100%);background:var(--paper);border-radius:18px;box-shadow:0 20px 50px rgba(20,30,60,.15);overflow:hidden;transition:transform .6s cubic-bezier(.5,-0.4,.5,1.4),opacity .5s}
+.top{display:flex;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid var(--line)}
+.pdf{width:44px;height:54px;border-radius:6px;background:var(--red);color:#fff;font-weight:700;font-size:.8rem;display:grid;place-items:end center;padding-bottom:6px;position:relative}
+.pdf::before{content:"";position:absolute;top:0;right:0;border-width:0 12px 12px 0;border-style:solid;border-color:var(--bg) var(--bg) #b51c23 #b51c23}
+.top b{display:block;font-size:1.05rem}
+.top span{color:var(--muted);font-size:.85rem}
+.preview{padding:20px 22px;position:relative}
+.preview h1{font-size:1.25rem;margin:0 0 4px;text-align:center}
+.preview .sub{text-align:center;color:var(--muted);font-size:.85rem;margin:0 0 16px}
+.q{font-size:.95rem;margin:0 0 10px}
+.q b{color:var(--blue)}
+.blur{filter:blur(4px);user-select:none}
+.fade{position:absolute;inset:auto 0 0;height:140px;background:linear-gradient(transparent,var(--paper) 70%)}
+.foot{padding:0 22px 22px;display:grid;gap:10px}
+.open{border:0;border-radius:12px;background:var(--blue);color:#fff;font:inherit;font-weight:700;font-size:1.1rem;padding:14px;cursor:pointer;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(23,57,168,.15)}}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:.8rem}
+.doc.gone{transform:scale(.2) rotate(-25deg);opacity:0}
+.reveal{position:fixed;inset:0;display:grid;place-items:center;text-align:center;padding:24px;background:#1739a8;color:#fff;opacity:0;pointer-events:none;transition:opacity .4s}
+.reveal.show{opacity:1;pointer-events:auto}
+.reveal h2{font-family:"Baloo 2",sans-serif;font-size:clamp(3rem,14vw,6rem);margin:0;line-height:1;color:var(--gold);animation:boom .7s cubic-bezier(.3,1.6,.5,1) both}
+.reveal p{font-size:1.3rem;margin:10px 0 0;animation:boom .7s .25s both}
+.reveal .np{font-family:"Baloo 2",sans-serif;font-size:2.4rem;font-weight:800;display:block;margin-top:14px;animation:boom .7s .45s both}
+.reveal small{display:block;margin-top:20px;opacity:.8;animation:boom .7s .7s both}
+@keyframes boom{from{transform:scale(0);opacity:0}}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:5}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="doc" id="doc">
+  <div class="top"><div class="pdf">PDF</div><div><b>DDM_Important_Questions.pdf</b><span>1.8 MB · 12 pages</span></div></div>
+  <div class="preview">
+    <h1>DDM Important Questions</h1>
+    <p class="sub">Final exam · Most repeated questions with answers</p>
+    <p class="q"><b>Q1.</b> Explain the main components with a neat diagram. <i>(10 marks)</i></p>
+    <p class="q"><b>Q2.</b> Differentiate between the two models with examples. <i>(5 marks)</i></p>
+    <p class="q blur"><b>Q3.</b> Write short notes on any two of the following topics given.</p>
+    <p class="q blur"><b>Q4.</b> Describe the process step by step with a suitable case.</p>
+    <p class="q blur"><b>Q5.</b> What are the advantages and limitations? Discuss.</p>
+    <div class="fade"></div>
+  </div>
+  <div class="foot">
+    <button class="open" id="open" type="button">Open full PDF</button>
+    <div class="meta"><span>Shared with you</span><span>2,341 views</span></div>
+  </div>
+</div>
+
+<div class="reveal" id="reveal" aria-live="polite">
+  <div>
+    <h2>SURPRISE!</h2>
+    <p>No questions today. Just fresh milk.</p>
+    <span class="np">उत्तरी डेरी · North Dairy</span>
+    <small id="count">Opening the shop in 3…</small>
+  </div>
+</div>
+<canvas id="c"></canvas>
+
+<script>
+const c=document.getElementById('c'),x=c.getContext('2d');let W,H,parts=[];
+function size(){W=c.width=innerWidth;H=c.height=innerHeight}size();addEventListener('resize',size);
+const cols=['#ffb21e','#e3262f','#1f9d55','#ffffff','#ff5b8a','#7ea0ff'];
+function burst(){for(let i=0;i<220;i++)parts.push({x:W/2,y:H/2,vx:(Math.random()-.5)*18,vy:Math.random()*-18-4,r:Math.random()*6+4,c:cols[i%cols.length],a:Math.random()*6,s:Math.random()*.3-.15})}
+function loop(){x.clearRect(0,0,W,H);parts.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.a+=p.s;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});parts=parts.filter(p=>p.y<H+40);requestAnimationFrame(loop)}loop();
+document.getElementById('open').addEventListener('click',()=>{
+  document.getElementById('doc').classList.add('gone');
+  setTimeout(()=>{document.getElementById('reveal').classList.add('show');burst();setTimeout(burst,500)},450);
+  let n=3;const el=document.getElementById('count');
+  const t=setInterval(()=>{n--;if(n>0){el.textContent='Opening the shop in '+n+'…'}else{clearInterval(t);location.href='index.html'}},1000);
+});
+</script>
+</body>
+</html>
