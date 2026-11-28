@@ -558,9 +558,9 @@ $('#quizOpts').addEventListener('click',e=>{
 /* ---------- gallery ---------- */
 const G=[
  {src:'img/farm.jpg',cap:'North Dairy Farm',alt:'Bodraj at the North Dairy Farm shed',big:true},
- {src:'img/milking.jpg',cap:'Morning milking',alt:'Bodraj hand-milking a cow into a steel bucket'},
+ {src:'img/milking.jpg',cap:'Morning milking',alt:'Hand-milking a cow into a steel bucket at the farm'},
  {src:'img/shop-front.jpg',cap:'Our shop',alt:'North Dairy shop front with its sign'},
- {src:'img/shop-desk.jpg',cap:'At the counter',alt:'Bodraj seated at the shop counter'},
+ {src:'img/shop-desk.jpg',cap:'At the counter',alt:'Seated at the North Dairy shop counter'},
  {src:'img/office.jpg',cap:'Head office',alt:'Bodraj at his office desk'}
 ];
 $('#galleryGrid').innerHTML=G.map((g,i)=>`<button type="button" class="${g.big?'big':''}" data-g="${i}" aria-label="Open photo: ${g.cap}"><img src="${g.src}" alt="${g.alt}" loading="lazy"><figcaption>${g.cap}</figcaption></button>`).join('');
